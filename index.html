@@ -1,0 +1,600 @@
+index.html
+100%
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caravanas do Templo — Estaca</title>
+  <style>
+    :root {
+      --primary: #1d4e89;
+      --primary-dark: #143660;
+      --accent: #2e7d32;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 36px 20px 32px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.98rem;
+      opacity: 0.9;
+      max-width: 620px;
+      margin: 0 auto 18px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: #fff;
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: #eef4fb;
+    }
+
+    .btn-solid {
+      background-color: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-solid:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-whatsapp {
+      background-color: #25d366;
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1fb858;
+    }
+
+    .btn-disabled {
+      background-color: #d1d5db;
+      color: #4b5563;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .notice {
+      background-color: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #6d4c00;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .filters {
+      background: var(--card-bg);
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .filter-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    select, input[type="search"] {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .toggle-past {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+      padding-top: 18px;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ala-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e8f0fa;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .status-aberta { background: #dcfce7; color: #166534; }
+    .status-quase-lotada { background: #fef3c7; color: #92400e; }
+    .status-lotada { background: #fee2e2; color: #991b1b; }
+    .status-confirmada { background: #dbeafe; color: #1e40af; }
+    .status-cancelada { background: #f3f4f6; color: #4b5563; }
+
+    .card-date {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.9rem;
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #f0f2f5;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+    }
+
+    .obs {
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-left: 3px solid var(--border);
+      padding-left: 10px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      color: var(--muted);
+      border: 1px dashed #cbd5e1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0 16px;
+    }
+
+    @media (max-width: 480px) {
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+      .toggle-past {
+        padding-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Caravanas do Templo</h1>
+    <p>Acompanhe as próximas caravanas organizadas pelas alas e ramos da estaca. Para proteger sua privacidade, apenas informações gerais de vagas, horários e valores são exibidas aqui.</p>
+    <div class="header-actions">
+      <a id="topFormBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Fazer inscrição no formulário</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="demoNotice" class="notice" style="display: none;">
+      <strong>Modo de demonstração:</strong> Cole o link CSV publicado da aba <code>Caravanas_Publica</code> na variável <code>CSV_URL</code> dentro do código para carregar os dados reais da sua planilha.
+    </div>
+
+    <section class="filters" aria-label="Filtros">
+      <div class="filter-group">
+        <label for="alaFilter">Ala / Ramo</label>
+        <select id="alaFilter">
+          <option value="TODAS">Todas as congregações</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="searchInput">Buscar</label>
+        <input type="search" id="searchInput" placeholder="Local, transporte ou ID..." />
+      </div>
+      <label class="toggle-past">
+        <input type="checkbox" id="showPast" />
+        Mostrar caravanas passadas
+      </label>
+    </section>
+
+    <section id="cardsGrid" class="grid">
+      <div class="empty-state">Carregando caravanas...</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nenhum dado pessoal (nome, RG ou CPF) é armazenado ou exibido nesta página pública.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO: Cole aqui os seus links reais
+    // =========================================================================
+    const CONFIG = {
+      // Arquivo > Compartilhar > Publicar na web > Aba "Caravanas_Publica" > CSV
+      CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQjybE-kepnqvs7PrBVyK0yGPWyJL2lVGQTvr6smoUuWH5mu6Ii8ZYllhATUjnXen9tcJtQBTymYZOb/pub?gid=0&single=true&output=csv",
+      // Link do Google Forms de inscrição dos membros
+      FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSffKqdDVj8bDPWOqVuMsxD1Kd0nJPZqwYLTf1pfWdOHYp-LZw/viewform?usp=pp_url"
+    };
+
+    const DEMO_ROWS = [
+      {
+        "ID da Caravana": "ALA1-2027-01-16",
+        "Ala / Ramo": "Ala 1",
+        "Data da Caravana": "16/01/2027",
+        "Horário de Saída": "06:00",
+        "Local de Saída": "Capela Ala 1",
+        "Transporte": "Ônibus",
+        "Vagas Totais": "44",
+        "Vagas Ocupadas": "1",
+        "Vagas Disponíveis": "43",
+        "Valor Estimado (R$)": "R$ 85,00",
+        "Status": "Aberta",
+        "Contato do Líder (WhatsApp)": "5512999990001",
+        "Observações": "Levar documento original com foto e recomendação do templo."
+      },
+      {
+        "ID da Caravana": "ALA2-2027-01-23",
+        "Ala / Ramo": "Ala 2",
+        "Data da Caravana": "23/01/2027",
+        "Horário de Saída": "05:30",
+        "Local de Saída": "Capela Ala 2",
+        "Transporte": "Van",
+        "Vagas Totais": "15",
+        "Vagas Ocupadas": "12",
+        "Vagas Disponíveis": "3",
+        "Valor Estimado (R$)": "R$ 95,00",
+        "Status": "Quase Lotada",
+        "Contato do Líder (WhatsApp)": "5512999990002",
+        "Observações": "Parada prevista para café no trajeto."
+      },
+      {
+        "ID da Caravana": "ALA3-2027-02-06",
+        "Ala / Ramo": "Ala 3",
+        "Data da Caravana": "06/02/2027",
+        "Horário de Saída": "06:30",
+        "Local de Saída": "Capela Ala 3",
+        "Transporte": "Carona",
+        "Vagas Totais": "8",
+        "Vagas Ocupadas": "1",
+        "Vagas Disponíveis": "7",
+        "Valor Estimado (R$)": "R$ 40,00",
+        "Status": "Confirmada",
+        "Contato do Líder (WhatsApp)": "5512999990003",
+        "Observações": "Rateio de combustível."
+      }
+    ];
+
+    let allCaravans = [];
+
+    document.getElementById("topFormBtn").href = CONFIG.FORM_URL;
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let current = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (ch === '"' && inQuotes && next === '"') {
+          current += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          row.push(current.trim());
+          current = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(current.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = [];
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      if (current.length > 0 || row.length > 0) {
+        row.push(current.trim());
+        if (row.some(cell => cell !== "")) rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim());
+      return rows.slice(1).map(cols => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = cols[idx] !== undefined ? cols[idx] : "";
+        });
+        return obj;
+      });
+    }
+
+    function parseDateBR(dateStr) {
+      if (!dateStr) return null;
+      const parts = dateStr.split("/");
+      if (parts.length === 3) {
+        return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+      }
+      const iso = new Date(dateStr);
+      return isNaN(iso.getTime()) ? null : iso;
+    }
+
+    function statusClass(status) {
+      const s = (status || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (s.includes("quase")) return "status-quase-lotada";
+      if (s.includes("lotada")) return "status-lotada";
+      if (s.includes("confirmada")) return "status-confirmada";
+      if (s.includes("cancelada")) return "status-cancelada";
+      return "status-aberta";
+    }
+
+    function formatWhatsAppLink(raw, id) {
+      if (!raw) return "";
+      const trimmed = raw.trim();
+      if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
+      const digits = trimmed.replace(/\D/g, "");
+      if (!digits) return "";
+      const phone = digits.startsWith("55") ? digits : "55" + digits;
+      const msg = encodeURIComponent(`Olá! Gostaria de mais informações sobre a caravana ${id || ""}.`);
+      return `https://wa.me/${phone}?text=${msg}`;
+    }
+
+    function populateAlaFilter(data) {
+      const select = document.getElementById("alaFilter");
+      const currentVal = select.value;
+      const alas = [...new Set(data.map(item => item["Ala / Ramo"]).filter(Boolean))].sort();
+      select.innerHTML = '<option value="TODAS">Todas as congregações</option>';
+      alas.forEach(ala => {
+        const opt = document.createElement("option");
+        opt.value = ala;
+        opt.textContent = ala;
+        select.appendChild(opt);
+      });
+      if (alas.includes(currentVal)) select.value = currentVal;
+    }
+
+    function render() {
+      const grid = document.getElementById("cardsGrid");
+      const alaFilter = document.getElementById("alaFilter").value;
+      const search = document.getElementById("searchInput").value.trim().toLowerCase();
+      const showPast = document.getElementById("showPast").checked;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const filtered = allCaravans
+        .filter(item => item["ID da Caravana"] || item["Data da Caravana"])
+        .filter(item => alaFilter === "TODAS" || item["Ala / Ramo"] === alaFilter)
+        .filter(item => {
+          if (showPast) return true;
+          const d = parseDateBR(item["Data da Caravana"]);
+          return !d || d >= today;
+        })
+        .filter(item => {
+          if (!search) return true;
+          const blob = Object.values(item).join(" ").toLowerCase();
+          return blob.includes(search);
+        })
+        .sort((a, b) => {
+          const da = parseDateBR(a["Data da Caravana"]) || new Date(2999, 0, 1);
+          const db = parseDateBR(b["Data da Caravana"]) || new Date(2999, 0, 1);
+          return da - db;
+        });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">Nenhuma caravana encontrada para os filtros selecionados.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const id = item["ID da Caravana"] || "";
+        const ala = item["Ala / Ramo"] || "Congregação";
+        const data = item["Data da Caravana"] || "A definir";
+        const hora = item["Horário de Saída"] || "—";
+        const local = item["Local de Saída"] || "—";
+        const transporte = item["Transporte"] || "—";
+        const vagasDisp = item["Vagas Disponíveis"] || "—";
+        const vagasTot = item["Vagas Totais"] || "—";
+        const valor = item["Valor Estimado (R$)"] || "—";
+        const status = item["Status"] || "Aberta";
+        const obs = item["Observações"] || "";
+        const waLink = formatWhatsAppLink(item["Contato do Líder (WhatsApp)"], id);
+
+        const isClosed = status.toLowerCase().includes("lotada") && !status.toLowerCase().includes("quase")
+          || status.toLowerCase().includes("cancelada");
+
+        return `
+          <article class="card">
+            <div class="card-header">
+              <span class="ala-tag">${ala}</span>
+              <span class="status-badge ${statusClass(status)}">${status}</span>
+            </div>
+            <div class="card-date">${data}</div>
+            <div class="card-meta">
+              <div class="meta-item"><span>Saída</span><strong>${hora} • ${local}</strong></div>
+              <div class="meta-item"><span>Transporte</span><strong>${transporte}</strong></div>
+              <div class="meta-item"><span>Vagas disponíveis</span><strong>${vagasDisp} de ${vagasTot}</strong></div>
+              <div class="meta-item"><span>Valor estimado</span><strong>${valor}</strong></div>
+            </div>
+            ${obs ? `<p class="obs">${obs}</p>` : ""}
+            <div class="card-actions">
+              <a href="${CONFIG.FORM_URL}" target="_blank" rel="noopener noreferrer"
+                 class="btn btn-solid ${isClosed ? "btn-disabled" : ""}">
+                ${isClosed ? "Inscrições encerradas" : "Inscrever-se"}
+              </a>
+              ${waLink
+                ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Falar com líder</a>`
+                : `<span class="btn btn-disabled">Sem contato</span>`}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function init() {
+      if (!CONFIG.CSV_URL) {
+        document.getElementById("demoNotice").style.display = "block";
+        allCaravans = DEMO_ROWS;
+        populateAlaFilter(allCaravans);
+        render();
+        return;
+      }
+
+      try {
+        const res = await fetch(CONFIG.CSV_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("Falha ao buscar CSV");
+        const csvText = await res.text();
+        allCaravans = parseCSV(csvText);
+        populateAlaFilter(allCaravans);
+        render();
+      } catch (err) {
+        document.getElementById("cardsGrid").innerHTML =
+          '<div class="empty-state">Não foi possível carregar os dados da planilha. Verifique se o link CSV está publicado na web.</div>';
+        console.error(err);
+      }
+    }
+
+    document.getElementById("alaFilter").addEventListener("change", render);
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("showPast").addEventListener("change", render);
+
+    init();
+  </script>
+</body>
+</html>
+Exibindo index.html…
