@@ -42,82 +42,20 @@ index.html
     }
 
     header h1 {
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     header p {
       font-size: 0.98rem;
-      opacity: 0.9;
-      max-width: 620px;
-      margin: 0 auto 18px;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background-color: #fff;
-      color: var(--primary);
-    }
-
-    .btn-primary:hover {
-      background-color: #eef4fb;
-    }
-
-    .btn-solid {
-      background-color: var(--primary);
-      color: #fff;
-      width: 100%;
-    }
-
-    .btn-solid:hover {
-      background-color: var(--primary-dark);
-    }
-
-    .btn-whatsapp {
-      background-color: #25d366;
-      color: #fff;
-      width: 100%;
-    }
-
-    .btn-whatsapp:hover {
-      background-color: #1fb858;
-    }
-
-    .btn-disabled {
-      background-color: #d1d5db;
-      color: #4b5563;
-      cursor: not-allowed;
-      pointer-events: none;
+      opacity: 0.92;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 24px auto 0;
       padding: 0 16px;
     }
@@ -196,6 +134,11 @@ index.html
       gap: 12px;
     }
 
+    .card-pending {
+      border: 1px dashed #cbd5e1;
+      background: #fcfdff;
+    }
+
     .card-header {
       display: flex;
       justify-content: space-between;
@@ -213,11 +156,12 @@ index.html
     }
 
     .status-badge {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       text-transform: uppercase;
+      text-align: right;
     }
 
     .status-aberta { background: #dcfce7; color: #166534; }
@@ -225,11 +169,28 @@ index.html
     .status-lotada { background: #fee2e2; color: #991b1b; }
     .status-confirmada { background: #dbeafe; color: #1e40af; }
     .status-cancelada { background: #f3f4f6; color: #4b5563; }
+    .status-aguardando { background: #f1f5f9; color: #475569; }
 
     .card-date {
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--text);
+    }
+
+    .pending-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px 14px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .pending-box strong {
+      display: block;
+      color: #1e293b;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
     }
 
     .card-meta {
@@ -269,6 +230,67 @@ index.html
       padding-top: 6px;
     }
 
+    .card-actions.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-solid {
+      background-color: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-solid:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-pre {
+      background-color: #334155;
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-pre:hover {
+      background-color: #1e293b;
+    }
+
+    .btn-whatsapp {
+      background-color: #25d366;
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1fb858;
+    }
+
+    .btn-disabled {
+      background-color: #d1d5db;
+      color: #4b5563;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -300,15 +322,12 @@ index.html
 <body>
   <header>
     <h1>Caravanas do Templo</h1>
-    <p>Acompanhe as próximas caravanas organizadas pelas alas e ramos da estaca. Para proteger sua privacidade, apenas informações gerais de vagas, horários e valores são exibidas aqui.</p>
-    <div class="header-actions">
-      <a id="topFormBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Fazer inscrição no formulário</a>
-    </div>
+    <p>Escolha a caravana da sua congregação (ou de outra ala da estaca) para se inscrever. Caso a sua ala ainda não tenha uma data definida, você pode fazer uma pré-inscrição indicando o melhor final de semana ou feriado.</p>
   </header>
 
   <main class="container">
     <div id="demoNotice" class="notice" style="display: none;">
-      <strong>Modo de demonstração:</strong> Cole o link CSV publicado da aba <code>Caravanas_Publica</code> na variável <code>CSV_URL</code> dentro do código para carregar os dados reais da sua planilha.
+      <strong>Modo de demonstração:</strong> Cole o link CSV publicado da aba <code>Caravanas_Publica</code> em <code>CSV_URL</code> e o código <code>entry.XXXXXX</code> do campo <strong>ID da Caravana</strong> em <code>ENTRY_ID_CARAVANA</code> para ativar os dados reais e o preenchimento automático.
     </div>
 
     <section class="filters" aria-label="Filtros">
@@ -334,20 +353,45 @@ index.html
   </main>
 
   <footer>
-    <p>Nenhum dado pessoal (nome, RG ou CPF) é armazenado ou exibido nesta página pública.</p>
+    <p>Nenhum dado pessoal (nome, RG ou CPF) ou preferência de data individual é exibido nesta página pública.</p>
   </footer>
 
   <script>
     // =========================================================================
-    // CONFIGURAÇÃO: Cole aqui os seus links reais
+    // CONFIGURAÇÃO: Ajuste aqui os dados das 5 alas e os links do Google
     // =========================================================================
     const CONFIG = {
       // Arquivo > Compartilhar > Publicar na web > Aba "Caravanas_Publica" > CSV
       CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQjybE-kepnqvs7PrBVyK0yGPWyJL2lVGQTvr6smoUuWH5mu6Ii8ZYllhATUjnXen9tcJtQBTymYZOb/pub?gid=0&single=true&output=csv",
-      // Link do Google Forms de inscrição dos membros
-      FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSffKqdDVj8bDPWOqVuMsxD1Kd0nJPZqwYLTf1pfWdOHYp-LZw/viewform?usp=pp_url"
+
+      // Link público do Google Forms (terminando em /viewform)
+      FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSffKqdDVj8bDPWOqVuMsxD1Kd0nJPZqwYLTf1pfWdOHYp-LZw/viewform?usp=pp_url",
+
+      // ID do campo "ID da Caravana" para pré-preenchimento automático.
+      // Como descobrir: no Forms > três pontinhos > Gerar link preenchido automaticamente
+      // > digite algo em "ID da Caravana" > Gerar link. Copie apenas "entry.123456789".
+      ENTRY_ID_CARAVANA: "",
+
+      // As 5 congregações fixas da estaca (use EXATAMENTE os mesmos nomes da coluna "Ala / Ramo" na planilha)
+      ALAS_FIXAS: [
+        "Ala 1",
+        "Ala 2",
+        "Ala 3",
+        "Ala 4",
+        "Ala 5"
+      ],
+
+      // Opcional: WhatsApp padrão de cada líder para aparecer mesmo quando a ala estiver em pré-inscrição
+      CONTATOS_PADRAO: {
+        "Ala 1": "",
+        "Ala 2": "",
+        "Ala 3": "",
+        "Ala 4": "",
+        "Ala 5": ""
+      }
     };
 
+    // Exemplos exibidos apenas enquanto CSV_URL estiver vazio
     const DEMO_ROWS = [
       {
         "ID da Caravana": "ALA1-2027-01-16",
@@ -394,11 +438,31 @@ index.html
         "Contato do Líder (WhatsApp)": "5512999990003",
         "Observações": "Rateio de combustível."
       }
+      // Ala 4 e Ala 5 aparecem automaticamente como cards fixos "Aguardando dados"
     ];
 
     let allCaravans = [];
 
-    document.getElementById("topFormBtn").href = CONFIG.FORM_URL;
+    function buildFormLink(caravanaId) {
+      if (!CONFIG.FORM_URL) return "#";
+      const base = CONFIG.FORM_URL.split("?")[0];
+      if (!CONFIG.ENTRY_ID_CARAVANA || !caravanaId) {
+        return CONFIG.FORM_URL;
+      }
+      const entryParam = CONFIG.ENTRY_ID_CARAVANA.startsWith("entry.")
+        ? CONFIG.ENTRY_ID_CARAVANA
+        : "entry." + CONFIG.ENTRY_ID_CARAVANA;
+      return `${base}?usp=pp_url&${encodeURIComponent(entryParam)}=${encodeURIComponent(caravanaId)}`;
+    }
+
+    function slugifyAla(ala) {
+      return (ala || "ALA")
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/[^A-Z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
 
     function parseCSV(text) {
       const rows = [];
@@ -460,24 +524,26 @@ index.html
       if (s.includes("lotada")) return "status-lotada";
       if (s.includes("confirmada")) return "status-confirmada";
       if (s.includes("cancelada")) return "status-cancelada";
+      if (s.includes("aguardando")) return "status-aguardando";
       return "status-aberta";
     }
 
-    function formatWhatsAppLink(raw, id) {
+    function formatWhatsAppLink(raw, label) {
       if (!raw) return "";
       const trimmed = raw.trim();
       if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
       const digits = trimmed.replace(/\D/g, "");
       if (!digits) return "";
       const phone = digits.startsWith("55") ? digits : "55" + digits;
-      const msg = encodeURIComponent(`Olá! Gostaria de mais informações sobre a caravana ${id || ""}.`);
+      const msg = encodeURIComponent(`Olá! Gostaria de mais informações sobre a caravana (${label || ""}).`);
       return `https://wa.me/${phone}?text=${msg}`;
     }
 
     function populateAlaFilter(data) {
       const select = document.getElementById("alaFilter");
       const currentVal = select.value;
-      const alas = [...new Set(data.map(item => item["Ala / Ramo"]).filter(Boolean))].sort();
+      const fromData = data.map(item => item["Ala / Ramo"]).filter(Boolean);
+      const alas = [...new Set([...CONFIG.ALAS_FIXAS, ...fromData])];
       select.innerHTML = '<option value="TODAS">Todas as congregações</option>';
       alas.forEach(ala => {
         const opt = document.createElement("option");
@@ -486,6 +552,80 @@ index.html
         select.appendChild(opt);
       });
       if (alas.includes(currentVal)) select.value = currentVal;
+    }
+
+    function renderActiveCard(item) {
+      const id = item["ID da Caravana"] || "";
+      const ala = item["Ala / Ramo"] || "Congregação";
+      const data = item["Data da Caravana"] || "A definir";
+      const hora = item["Horário de Saída"] || "—";
+      const local = item["Local de Saída"] || "—";
+      const transporte = item["Transporte"] || "—";
+      const vagasDisp = item["Vagas Disponíveis"] || "—";
+      const vagasTot = item["Vagas Totais"] || "—";
+      const valor = item["Valor Estimado (R$)"] || "—";
+      const status = item["Status"] || "Aberta";
+      const obs = item["Observações"] || "";
+      const waRaw = item["Contato do Líder (WhatsApp)"] || CONFIG.CONTATOS_PADRAO[ala] || "";
+      const waLink = formatWhatsAppLink(waRaw, id || ala);
+      const formUrl = buildFormLink(id);
+
+      const isClosed = (status.toLowerCase().includes("lotada") && !status.toLowerCase().includes("quase"))
+        || status.toLowerCase().includes("cancelada");
+
+      return `
+        <article class="card">
+          <div class="card-header">
+            <span class="ala-tag">${ala}</span>
+            <span class="status-badge ${statusClass(status)}">${status}</span>
+          </div>
+          <div class="card-date">${data}</div>
+          <div class="card-meta">
+            <div class="meta-item"><span>Saída</span><strong>${hora} • ${local}</strong></div>
+            <div class="meta-item"><span>Transporte</span><strong>${transporte}</strong></div>
+            <div class="meta-item"><span>Vagas disponíveis</span><strong>${vagasDisp} de ${vagasTot}</strong></div>
+            <div class="meta-item"><span>Valor estimado</span><strong>${valor}</strong></div>
+          </div>
+          ${obs ? `<p class="obs">${obs}</p>` : ""}
+          <div class="card-actions ${waLink ? "" : "single-col"}">
+            <a href="${formUrl}" target="_blank" rel="noopener noreferrer"
+               class="btn btn-solid ${isClosed ? "btn-disabled" : ""}">
+              ${isClosed ? "Inscrições encerradas" : "Inscrever-se"}
+            </a>
+            ${waLink
+              ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Falar com líder</a>`
+              : ""}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPendingCard(ala) {
+      const preId = `PRE-${slugifyAla(ala)}`;
+      const formUrl = buildFormLink(preId);
+      const waRaw = CONFIG.CONTATOS_PADRAO[ala] || "";
+      const waLink = formatWhatsAppLink(waRaw, `pré-inscrição ${ala}`);
+
+      return `
+        <article class="card card-pending">
+          <div class="card-header">
+            <span class="ala-tag">${ala}</span>
+            <span class="status-badge status-aguardando">Pré-inscrição</span>
+          </div>
+          <div class="pending-box">
+            <strong>Aguardando dados do líder de Templo e História da Família</strong>
+            Ainda não há uma caravana fechada para esta ala. Faça sua pré-inscrição e indique qual final de semana ou feriado prefere — essa resposta será vista apenas pelos líderes.
+          </div>
+          <div class="card-actions ${waLink ? "" : "single-col"}">
+            <a href="${formUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-pre">
+              Fazer pré-inscrição
+            </a>
+            ${waLink
+              ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Falar com líder</a>`
+              : ""}
+          </div>
+        </article>
+      `;
     }
 
     function render() {
@@ -497,7 +637,7 @@ index.html
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
-      const filtered = allCaravans
+      const activeFiltered = allCaravans
         .filter(item => item["ID da Caravana"] || item["Data da Caravana"])
         .filter(item => alaFilter === "TODAS" || item["Ala / Ramo"] === alaFilter)
         .filter(item => {
@@ -516,54 +656,31 @@ index.html
           return da - db;
         });
 
-      if (filtered.length === 0) {
+      const alasComCaravanaAtiva = new Set(
+        activeFiltered.map(item => item["Ala / Ramo"]).filter(Boolean)
+      );
+
+      // Cards fixos de pré-inscrição para as alas sem caravana cadastrada no filtro atual
+      const pendingAlas = CONFIG.ALAS_FIXAS
+        .filter(ala => alaFilter === "TODAS" || ala === alaFilter)
+        .filter(ala => !alasComCaravanaAtiva.has(ala))
+        .filter(ala => {
+          if (!search) return true;
+          const blob = `${ala} aguardando pre-inscricao lider templo historia familia`.toLowerCase();
+          return blob.includes(search);
+        });
+
+      const htmlParts = [
+        ...activeFiltered.map(renderActiveCard),
+        ...pendingAlas.map(renderPendingCard)
+      ];
+
+      if (htmlParts.length === 0) {
         grid.innerHTML = '<div class="empty-state">Nenhuma caravana encontrada para os filtros selecionados.</div>';
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
-        const id = item["ID da Caravana"] || "";
-        const ala = item["Ala / Ramo"] || "Congregação";
-        const data = item["Data da Caravana"] || "A definir";
-        const hora = item["Horário de Saída"] || "—";
-        const local = item["Local de Saída"] || "—";
-        const transporte = item["Transporte"] || "—";
-        const vagasDisp = item["Vagas Disponíveis"] || "—";
-        const vagasTot = item["Vagas Totais"] || "—";
-        const valor = item["Valor Estimado (R$)"] || "—";
-        const status = item["Status"] || "Aberta";
-        const obs = item["Observações"] || "";
-        const waLink = formatWhatsAppLink(item["Contato do Líder (WhatsApp)"], id);
-
-        const isClosed = status.toLowerCase().includes("lotada") && !status.toLowerCase().includes("quase")
-          || status.toLowerCase().includes("cancelada");
-
-        return `
-          <article class="card">
-            <div class="card-header">
-              <span class="ala-tag">${ala}</span>
-              <span class="status-badge ${statusClass(status)}">${status}</span>
-            </div>
-            <div class="card-date">${data}</div>
-            <div class="card-meta">
-              <div class="meta-item"><span>Saída</span><strong>${hora} • ${local}</strong></div>
-              <div class="meta-item"><span>Transporte</span><strong>${transporte}</strong></div>
-              <div class="meta-item"><span>Vagas disponíveis</span><strong>${vagasDisp} de ${vagasTot}</strong></div>
-              <div class="meta-item"><span>Valor estimado</span><strong>${valor}</strong></div>
-            </div>
-            ${obs ? `<p class="obs">${obs}</p>` : ""}
-            <div class="card-actions">
-              <a href="${CONFIG.FORM_URL}" target="_blank" rel="noopener noreferrer"
-                 class="btn btn-solid ${isClosed ? "btn-disabled" : ""}">
-                ${isClosed ? "Inscrições encerradas" : "Inscrever-se"}
-              </a>
-              ${waLink
-                ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Falar com líder</a>`
-                : `<span class="btn btn-disabled">Sem contato</span>`}
-            </div>
-          </article>
-        `;
-      }).join("");
+      grid.innerHTML = htmlParts.join("");
     }
 
     async function init() {
