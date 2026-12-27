@@ -50,7 +50,7 @@ index.html
     header p {
       font-size: 0.98rem;
       opacity: 0.92;
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto;
     }
 
@@ -64,6 +64,16 @@ index.html
       background-color: #fff8e1;
       border: 1px solid #ffe082;
       color: #6d4c00;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .payment-banner {
+      background-color: #eef4fb;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
       padding: 12px 16px;
       border-radius: 8px;
       font-size: 0.88rem;
@@ -119,7 +129,7 @@ index.html
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 20px;
     }
 
@@ -135,8 +145,8 @@ index.html
     }
 
     .card-pending {
-      border: 1px dashed #cbd5e1;
-      background: #fcfdff;
+      border: 1px dashed #94a3b8;
+      background: #f8fafc;
     }
 
     .card-header {
@@ -169,7 +179,7 @@ index.html
     .status-lotada { background: #fee2e2; color: #991b1b; }
     .status-confirmada { background: #dbeafe; color: #1e40af; }
     .status-cancelada { background: #f3f4f6; color: #4b5563; }
-    .status-aguardando { background: #f1f5f9; color: #475569; }
+    .status-aguardando { background: #e2e8f0; color: #334155; }
 
     .card-date {
       font-size: 1.25rem;
@@ -178,7 +188,7 @@ index.html
     }
 
     .pending-box {
-      background: #f8fafc;
+      background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 16px 14px;
@@ -190,7 +200,7 @@ index.html
       display: block;
       color: #1e293b;
       margin-bottom: 6px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .card-meta {
@@ -215,6 +225,15 @@ index.html
       color: var(--text);
     }
 
+    .payment-note {
+      font-size: 0.82rem;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
     .obs {
       font-size: 0.86rem;
       color: var(--muted);
@@ -222,16 +241,18 @@ index.html
       padding-left: 10px;
     }
 
-    .card-actions {
+    .actions-stack {
       margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .secondary-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      padding-top: 6px;
-    }
-
-    .card-actions.single-col {
-      grid-template-columns: 1fr;
     }
 
     .btn {
@@ -239,9 +260,9 @@ index.html
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -284,6 +305,17 @@ index.html
       background-color: #1fb858;
     }
 
+    .btn-outline-danger {
+      background-color: #fff;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      width: 100%;
+    }
+
+    .btn-outline-danger:hover {
+      background-color: #fef2f2;
+    }
+
     .btn-disabled {
       background-color: #d1d5db;
       color: #4b5563;
@@ -310,7 +342,7 @@ index.html
     }
 
     @media (max-width: 480px) {
-      .card-actions {
+      .secondary-actions {
         grid-template-columns: 1fr;
       }
       .toggle-past {
@@ -322,12 +354,16 @@ index.html
 <body>
   <header>
     <h1>Caravanas do Templo</h1>
-    <p>Escolha a caravana da sua congregação (ou de outra ala da estaca) para se inscrever. Caso a sua ala ainda não tenha uma data definida, você pode fazer uma pré-inscrição indicando o melhor final de semana ou feriado.</p>
+    <p>Escolha uma das caravanas programadas pelas alas da estaca para reservar sua vaga, tirar dúvidas ou avisar sobre cancelamento. Se ainda não houver uma data que funcione para você, use a pré-inscrição.</p>
   </header>
 
   <main class="container">
     <div id="demoNotice" class="notice" style="display: none;">
       <strong>Modo de demonstração:</strong> Cole o link CSV publicado da aba <code>Caravanas_Publica</code> em <code>CSV_URL</code> e o código <code>entry.XXXXXX</code> do campo <strong>ID da Caravana</strong> em <code>ENTRY_ID_CARAVANA</code> para ativar os dados reais e o preenchimento automático.
+    </div>
+
+    <div class="payment-banner">
+      <strong>Lembrete aos participantes:</strong> para confirmar sua vaga, realize o pagamento preferencialmente <strong>até 1 semana antes da viagem</strong> e envie o comprovante diretamente ao líder responsável pelo WhatsApp. Caso não possa mais ir, avise com antecedência para liberar ou ceder a vaga a outra pessoa.
     </div>
 
     <section class="filters" aria-label="Filtros">
@@ -339,7 +375,7 @@ index.html
       </div>
       <div class="filter-group">
         <label for="searchInput">Buscar</label>
-        <input type="search" id="searchInput" placeholder="Local, transporte ou ID..." />
+        <input type="search" id="searchInput" placeholder="Ala, local ou transporte..." />
       </div>
       <label class="toggle-past">
         <input type="checkbox" id="showPast" />
@@ -358,7 +394,7 @@ index.html
 
   <script>
     // =========================================================================
-    // CONFIGURAÇÃO: Ajuste aqui os dados das 5 alas e os links do Google
+    // CONFIGURAÇÃO: Ajuste aqui os links do Google e as alas da estaca
     // =========================================================================
     const CONFIG = {
       // Arquivo > Compartilhar > Publicar na web > Aba "Caravanas_Publica" > CSV
@@ -367,38 +403,30 @@ index.html
       // Link público do Google Forms (terminando em /viewform)
       FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSffKqdDVj8bDPWOqVuMsxD1Kd0nJPZqwYLTf1pfWdOHYp-LZw/viewform?usp=pp_url",
 
-      // ID do campo "ID da Caravana" para pré-preenchimento automático.
-      // Como descobrir: no Forms > três pontinhos > Gerar link preenchido automaticamente
-      // > digite algo em "ID da Caravana" > Gerar link. Copie apenas "entry.123456789".
+      // Código "entry.123456789" do campo "ID da Caravana" para pré-preenchimento
       ENTRY_ID_CARAVANA: "",
 
-      // As 5 congregações fixas da estaca (use EXATAMENTE os mesmos nomes da coluna "Ala / Ramo" na planilha)
-      ALAS_FIXAS: [
-        "Ala 1",
-        "Ala 2",
-        "Ala 3",
-        "Ala 4",
-        "Ala 5"
+      // Lista usada apenas no filtro de seleção (mesmos nomes da planilha)
+      ALAS_ESTACA: [
+        "Ala Caçapava",
+        "Ala Castelli",
+        "Ala Jardim Paulista",
+        "Ala Vila Ema",
+        "Ala Vista Verde"
       ],
 
-      // Opcional: WhatsApp padrão de cada líder para aparecer mesmo quando a ala estiver em pré-inscrição
-      CONTATOS_PADRAO: {
-        "Ala 1": "",
-        "Ala 2": "",
-        "Ala 3": "",
-        "Ala 4": "",
-        "Ala 5": ""
-      }
+      // Identificador usado quando o membro clica no card único de pré-inscrição
+      ID_PRE_INSCRICAO: "PRE-INSCRICAO"
     };
 
     // Exemplos exibidos apenas enquanto CSV_URL estiver vazio
     const DEMO_ROWS = [
       {
-        "ID da Caravana": "ALA1-2027-01-16",
-        "Ala / Ramo": "Ala 1",
+        "ID da Caravana": "CACAPAVA-2027-01-16",
+        "Ala / Ramo": "Ala Caçapava",
         "Data da Caravana": "16/01/2027",
         "Horário de Saída": "06:00",
-        "Local de Saída": "Capela Ala 1",
+        "Local de Saída": "Capela Ala Caçapava",
         "Transporte": "Ônibus",
         "Vagas Totais": "44",
         "Vagas Ocupadas": "1",
@@ -409,11 +437,11 @@ index.html
         "Observações": "Levar documento original com foto e recomendação do templo."
       },
       {
-        "ID da Caravana": "ALA2-2027-01-23",
-        "Ala / Ramo": "Ala 2",
+        "ID da Caravana": "CASTELLI-2027-01-23",
+        "Ala / Ramo": "Ala Castelli",
         "Data da Caravana": "23/01/2027",
         "Horário de Saída": "05:30",
-        "Local de Saída": "Capela Ala 2",
+        "Local de Saída": "Capela Ala Castelli",
         "Transporte": "Van",
         "Vagas Totais": "15",
         "Vagas Ocupadas": "12",
@@ -424,11 +452,11 @@ index.html
         "Observações": "Parada prevista para café no trajeto."
       },
       {
-        "ID da Caravana": "ALA3-2027-02-06",
-        "Ala / Ramo": "Ala 3",
+        "ID da Caravana": "JPAULISTA-2027-02-06",
+        "Ala / Ramo": "Ala Jardim Paulista",
         "Data da Caravana": "06/02/2027",
         "Horário de Saída": "06:30",
-        "Local de Saída": "Capela Ala 3",
+        "Local de Saída": "Capela Ala Jardim Paulista",
         "Transporte": "Carona",
         "Vagas Totais": "8",
         "Vagas Ocupadas": "1",
@@ -438,7 +466,6 @@ index.html
         "Contato do Líder (WhatsApp)": "5512999990003",
         "Observações": "Rateio de combustível."
       }
-      // Ala 4 e Ala 5 aparecem automaticamente como cards fixos "Aguardando dados"
     ];
 
     let allCaravans = [];
@@ -453,15 +480,6 @@ index.html
         ? CONFIG.ENTRY_ID_CARAVANA
         : "entry." + CONFIG.ENTRY_ID_CARAVANA;
       return `${base}?usp=pp_url&${encodeURIComponent(entryParam)}=${encodeURIComponent(caravanaId)}`;
-    }
-
-    function slugifyAla(ala) {
-      return (ala || "ALA")
-        .toUpperCase()
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .replace(/[^A-Z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
     }
 
     function parseCSV(text) {
@@ -528,22 +546,31 @@ index.html
       return "status-aberta";
     }
 
-    function formatWhatsAppLink(raw, label) {
+    function buildWhatsAppLink(raw, action, ala, data) {
       if (!raw) return "";
       const trimmed = raw.trim();
       if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
       const digits = trimmed.replace(/\D/g, "");
       if (!digits) return "";
       const phone = digits.startsWith("55") ? digits : "55" + digits;
-      const msg = encodeURIComponent(`Olá! Gostaria de mais informações sobre a caravana (${label || ""}).`);
-      return `https://wa.me/${phone}?text=${msg}`;
+
+      const labelCaravana = `caravana da ${ala} no dia ${data}`;
+      let msg = "";
+
+      if (action === "cancelar") {
+        msg = `Olá! Preciso cancelar minha reserva (ou ceder minha vaga para outra pessoa) na ${labelCaravana}. Meu nome completo é: `;
+      } else {
+        msg = `Olá! Gostaria de mais informações sobre a ${labelCaravana}.`;
+      }
+
+      return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
     }
 
     function populateAlaFilter(data) {
       const select = document.getElementById("alaFilter");
       const currentVal = select.value;
       const fromData = data.map(item => item["Ala / Ramo"]).filter(Boolean);
-      const alas = [...new Set([...CONFIG.ALAS_FIXAS, ...fromData])];
+      const alas = [...new Set([...CONFIG.ALAS_ESTACA, ...fromData])];
       select.innerHTML = '<option value="TODAS">Todas as congregações</option>';
       alas.forEach(ala => {
         const opt = document.createElement("option");
@@ -557,7 +584,7 @@ index.html
     function renderActiveCard(item) {
       const id = item["ID da Caravana"] || "";
       const ala = item["Ala / Ramo"] || "Congregação";
-      const data = item["Data da Caravana"] || "A definir";
+      const data = item["Data da Caravana"] || "data a definir";
       const hora = item["Horário de Saída"] || "—";
       const local = item["Local de Saída"] || "—";
       const transporte = item["Transporte"] || "—";
@@ -566,8 +593,10 @@ index.html
       const valor = item["Valor Estimado (R$)"] || "—";
       const status = item["Status"] || "Aberta";
       const obs = item["Observações"] || "";
-      const waRaw = item["Contato do Líder (WhatsApp)"] || CONFIG.CONTATOS_PADRAO[ala] || "";
-      const waLink = formatWhatsAppLink(waRaw, id || ala);
+      const waRaw = item["Contato do Líder (WhatsApp)"] || "";
+
+      const waInfo = buildWhatsAppLink(waRaw, "info", ala, data);
+      const waCancelar = buildWhatsAppLink(waRaw, "cancelar", ala, data);
       const formUrl = buildFormLink(id);
 
       const isClosed = (status.toLowerCase().includes("lotada") && !status.toLowerCase().includes("quase"))
@@ -586,43 +615,47 @@ index.html
             <div class="meta-item"><span>Vagas disponíveis</span><strong>${vagasDisp} de ${vagasTot}</strong></div>
             <div class="meta-item"><span>Valor estimado</span><strong>${valor}</strong></div>
           </div>
+          <div class="payment-note">
+            Pagamento preferencialmente até 1 semana antes, enviando o comprovante ao líder.
+          </div>
           ${obs ? `<p class="obs">${obs}</p>` : ""}
-          <div class="card-actions ${waLink ? "" : "single-col"}">
+          <div class="actions-stack">
             <a href="${formUrl}" target="_blank" rel="noopener noreferrer"
                class="btn btn-solid ${isClosed ? "btn-disabled" : ""}">
-              ${isClosed ? "Inscrições encerradas" : "Inscrever-se"}
+              ${isClosed ? "Inscrições encerradas" : "Reservar vaga"}
             </a>
-            ${waLink
-              ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Falar com líder</a>`
-              : ""}
+            ${waRaw ? `
+              <div class="secondary-actions">
+                <a href="${waInfo}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                  Informações
+                </a>
+                <a href="${waCancelar}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-danger">
+                  Cancelar / ceder vaga
+                </a>
+              </div>
+            ` : ""}
           </div>
         </article>
       `;
     }
 
-    function renderPendingCard(ala) {
-      const preId = `PRE-${slugifyAla(ala)}`;
-      const formUrl = buildFormLink(preId);
-      const waRaw = CONFIG.CONTATOS_PADRAO[ala] || "";
-      const waLink = formatWhatsAppLink(waRaw, `pré-inscrição ${ala}`);
+    function renderSinglePreRegistrationCard() {
+      const formUrl = buildFormLink(CONFIG.ID_PRE_INSCRICAO);
 
       return `
         <article class="card card-pending">
           <div class="card-header">
-            <span class="ala-tag">${ala}</span>
+            <span class="ala-tag">Estaca</span>
             <span class="status-badge status-aguardando">Pré-inscrição</span>
           </div>
           <div class="pending-box">
-            <strong>Aguardando dados do líder de Templo e História da Família</strong>
-            Ainda não há uma caravana fechada para esta ala. Faça sua pré-inscrição e indique qual final de semana ou feriado prefere — essa resposta será vista apenas pelos líderes.
+            <strong>Não encontrou uma data disponível?</strong>
+            Se nenhuma das caravanas acima atender à sua agenda, faça uma pré-inscrição geral e indique qual final de semana ou feriado você prefere viajar — essa resposta fica visível apenas para os líderes.
           </div>
-          <div class="card-actions ${waLink ? "" : "single-col"}">
+          <div class="actions-stack">
             <a href="${formUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-pre">
               Fazer pré-inscrição
             </a>
-            ${waLink
-              ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Falar com líder</a>`
-              : ""}
           </div>
         </article>
       `;
@@ -656,29 +689,10 @@ index.html
           return da - db;
         });
 
-      const alasComCaravanaAtiva = new Set(
-        activeFiltered.map(item => item["Ala / Ramo"]).filter(Boolean)
-      );
-
-      // Cards fixos de pré-inscrição para as alas sem caravana cadastrada no filtro atual
-      const pendingAlas = CONFIG.ALAS_FIXAS
-        .filter(ala => alaFilter === "TODAS" || ala === alaFilter)
-        .filter(ala => !alasComCaravanaAtiva.has(ala))
-        .filter(ala => {
-          if (!search) return true;
-          const blob = `${ala} aguardando pre-inscricao lider templo historia familia`.toLowerCase();
-          return blob.includes(search);
-        });
-
       const htmlParts = [
         ...activeFiltered.map(renderActiveCard),
-        ...pendingAlas.map(renderPendingCard)
+        renderSinglePreRegistrationCard()
       ];
-
-      if (htmlParts.length === 0) {
-        grid.innerHTML = '<div class="empty-state">Nenhuma caravana encontrada para os filtros selecionados.</div>';
-        return;
-      }
 
       grid.innerHTML = htmlParts.join("");
     }
