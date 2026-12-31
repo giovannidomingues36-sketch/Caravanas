@@ -1,4 +1,4 @@
-index.html
+index-v4.html
 100%
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -34,24 +34,34 @@ index.html
       padding-bottom: 48px;
     }
 
+    /* Banner com a foto do Templo de Campinas no topo */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      position: relative;
+      background-color: var(--primary-dark);
+      background-image:
+        linear-gradient(135deg, rgba(20, 54, 96, 0.80), rgba(29, 78, 137, 0.68)),
+        url("img/templo-campinas.jpg");
+      background-size: cover;
+      background-position: center;
       color: #fff;
-      padding: 36px 20px 32px;
+      padding: 64px 20px 56px;
       text-align: center;
+      border-bottom: 4px solid rgba(255, 255, 255, 0.25);
     }
 
     header h1 {
-      font-size: 1.85rem;
+      font-size: 2.1rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     header p {
-      font-size: 0.98rem;
-      opacity: 0.92;
-      max-width: 660px;
+      font-size: 1rem;
+      opacity: 0.96;
+      max-width: 680px;
       margin: 0 auto;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
     }
 
     .container {
@@ -255,6 +265,10 @@ index.html
       gap: 8px;
     }
 
+    .secondary-actions.single {
+      grid-template-columns: 1fr;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -342,6 +356,12 @@ index.html
     }
 
     @media (max-width: 480px) {
+      header {
+        padding: 48px 16px 40px;
+      }
+      header h1 {
+        font-size: 1.7rem;
+      }
       .secondary-actions {
         grid-template-columns: 1fr;
       }
@@ -359,11 +379,11 @@ index.html
 
   <main class="container">
     <div id="demoNotice" class="notice" style="display: none;">
-      <strong>Modo de demonstração:</strong> Cole o link CSV publicado da aba <code>Caravanas_Publica</code> em <code>CSV_URL</code> e o código <code>entry.1997538674</code> do campo <strong>ID da Caravana</strong> em <code>ENTRY_ID_CARAVANA</code> para ativar os dados reais e o preenchimento automático.
+      <strong>Modo de demonstração:</strong> Cole o link CSV publicado da aba <code>Caravanas_Publica</code> em <code>CSV_URL</code> e o código <code>entry.XXXXXX</code> do campo <strong>ID da Caravana</strong> em <code>ENTRY_ID_CARAVANA</code> para ativar os dados reais e o preenchimento automático.
     </div>
 
     <div class="payment-banner">
-      <strong>Lembrete aos participantes:</strong> para confirmar sua vaga, realize o pagamento preferencialmente <strong>até 1 semana antes da viagem</strong> e envie o comprovante diretamente ao líder responsável pelo WhatsApp. Caso não possa mais ir, avise com antecedência para liberar ou ceder a vaga a outra pessoa.
+      <strong>Lembrete aos participantes:</strong> para confirmar sua vaga, realize o pagamento preferencialmente <strong>até 1 semana antes da viagem</strong> e envie o comprovante diretamente ao líder responsável pelo WhatsApp. Caso não possa mais ir, avise com antecedência pelo botão <strong>Cancelar / ceder vaga</strong>.
     </div>
 
     <section class="filters" aria-label="Filtros">
@@ -394,19 +414,30 @@ index.html
 
   <script>
     // =========================================================================
-    // CONFIGURAÇÃO: Ajuste aqui os links do Google e as alas da estaca
+    // CONFIGURAÇÃO: Ajuste aqui os links do Google, imagem e as alas da estaca
     // =========================================================================
     const CONFIG = {
+      // Caminho da imagem do Templo de Campinas no repositório GitHub
+      // (Se o arquivo estiver na raiz ou com outro nome/extensão, ex.: templo.png, ajuste aqui)
+      HEADER_IMAGE_URL: "img/templo-campinas.jpg",
+
       // Arquivo > Compartilhar > Publicar na web > Aba "Caravanas_Publica" > CSV
       CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQjybE-kepnqvs7PrBVyK0yGPWyJL2lVGQTvr6smoUuWH5mu6Ii8ZYllhATUjnXen9tcJtQBTymYZOb/pub?gid=0&single=true&output=csv",
 
-      // Link público do Google Forms (terminando em /viewform)
+      // Link público do Google Forms de INSCRIÇÃO (terminando em /viewform)
       FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSffKqdDVj8bDPWOqVuMsxD1Kd0nJPZqwYLTf1pfWdOHYp-LZw/viewform",
 
-      // Código "entry.123456789" do campo "ID da Caravana" para pré-preenchimento
+      // Código "entry.123456789" do campo "ID da Caravana" no Forms de INSCRIÇÃO
       ENTRY_ID_CARAVANA: "entry.1997538674",
 
-      // Lista usada apenas no filtro de seleção (mesmos nomes da planilha)
+      // (Opcional) Link público do formulário auxiliar de CANCELAMENTO
+      // Se deixar vazio (""), o botão "Cancelar / ceder vaga" abre o WhatsApp do líder automaticamente.
+      CANCEL_FORM_URL: "",
+
+      // (Opcional) Código "entry.987654321" do campo "ID da Caravana" no Forms de CANCELAMENTO
+      ENTRY_ID_CANCELAMENTO: "",
+
+      // Lista usada no filtro de seleção (mesmos nomes da planilha)
       ALAS_ESTACA: [
         "Ala Caçapava",
         "Ala Castelli",
@@ -418,6 +449,13 @@ index.html
       // Identificador usado quando o membro clica no card único de pré-inscrição
       ID_PRE_INSCRICAO: "PRE-INSCRICAO"
     };
+
+    // Aplica a imagem do topo configurada
+    if (CONFIG.HEADER_IMAGE_URL) {
+      const headerEl = document.querySelector("header");
+      headerEl.style.backgroundImage =
+        `linear-gradient(135deg, rgba(20, 54, 96, 0.80), rgba(29, 78, 137, 0.68)), url("${CONFIG.HEADER_IMAGE_URL}")`;
+    }
 
     // Exemplos exibidos apenas enquanto CSV_URL estiver vazio
     const DEMO_ROWS = [
@@ -470,16 +508,12 @@ index.html
 
     let allCaravans = [];
 
-    function buildFormLink(caravanaId) {
-      if (!CONFIG.FORM_URL) return "#";
-      const base = CONFIG.FORM_URL.split("?")[0];
-      if (!CONFIG.ENTRY_ID_CARAVANA || !caravanaId) {
-        return CONFIG.FORM_URL;
-      }
-      const entryParam = CONFIG.ENTRY_ID_CARAVANA.startsWith("entry.")
-        ? CONFIG.ENTRY_ID_CARAVANA
-        : "entry." + CONFIG.ENTRY_ID_CARAVANA;
-      return `${base}?usp=pp_url&${encodeURIComponent(entryParam)}=${encodeURIComponent(caravanaId)}`;
+    function buildPrefilledLink(baseUrl, entryId, value) {
+      if (!baseUrl) return "#";
+      const base = baseUrl.split("?")[0];
+      if (!entryId || !value) return baseUrl;
+      const entryParam = entryId.startsWith("entry.") ? entryId : "entry." + entryId;
+      return `${base}?usp=pp_url&${encodeURIComponent(entryParam)}=${encodeURIComponent(value)}`;
     }
 
     function parseCSV(text) {
@@ -596,11 +630,17 @@ index.html
       const waRaw = item["Contato do Líder (WhatsApp)"] || "";
 
       const waInfo = buildWhatsAppLink(waRaw, "info", ala, data);
-      const waCancelar = buildWhatsAppLink(waRaw, "cancelar", ala, data);
-      const formUrl = buildFormLink(id);
+      const cancelUrl = CONFIG.CANCEL_FORM_URL
+        ? buildPrefilledLink(CONFIG.CANCEL_FORM_URL, CONFIG.ENTRY_ID_CANCELAMENTO, id)
+        : buildWhatsAppLink(waRaw, "cancelar", ala, data);
+
+      const formUrl = buildPrefilledLink(CONFIG.FORM_URL, CONFIG.ENTRY_ID_CARAVANA, id);
 
       const isClosed = (status.toLowerCase().includes("lotada") && !status.toLowerCase().includes("quase"))
         || status.toLowerCase().includes("cancelada");
+
+      const hasInfo = Boolean(waRaw);
+      const hasCancel = Boolean(CONFIG.CANCEL_FORM_URL || waRaw);
 
       return `
         <article class="card">
@@ -624,14 +664,18 @@ index.html
                class="btn btn-solid ${isClosed ? "btn-disabled" : ""}">
               ${isClosed ? "Inscrições encerradas" : "Reservar vaga"}
             </a>
-            ${waRaw ? `
-              <div class="secondary-actions">
-                <a href="${waInfo}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-                  Informações
-                </a>
-                <a href="${waCancelar}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-danger">
-                  Cancelar / ceder vaga
-                </a>
+            ${(hasInfo || hasCancel) ? `
+              <div class="secondary-actions ${(hasInfo && hasCancel) ? "" : "single"}">
+                ${hasInfo ? `
+                  <a href="${waInfo}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                    Informações
+                  </a>
+                ` : ""}
+                ${hasCancel ? `
+                  <a href="${cancelUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-danger">
+                    Cancelar / ceder vaga
+                  </a>
+                ` : ""}
               </div>
             ` : ""}
           </div>
@@ -640,7 +684,7 @@ index.html
     }
 
     function renderSinglePreRegistrationCard() {
-      const formUrl = buildFormLink(CONFIG.ID_PRE_INSCRICAO);
+      const formUrl = buildPrefilledLink(CONFIG.FORM_URL, CONFIG.ENTRY_ID_CARAVANA, CONFIG.ID_PRE_INSCRICAO);
 
       return `
         <article class="card card-pending">
@@ -728,4 +772,4 @@ index.html
   </script>
 </body>
 </html>
-Exibindo index.html…
+Exibindo index-v4.html…
